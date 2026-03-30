@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://blv2ib25r8ul2"]
+
+[ext_resource type="Script" uid="uid://dmw50cy6ys3cr" path="res://scripts/fruit.gd" id="1_yvtr8"]
+[ext_resource type="Texture2D" uid="uid://bqj5wiyi75pp" path="res://assets/Player/08_bread_dish.png" id="2_t2alg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yvtr8"]
+
+[node name="Fruit" type="Area2D" unique_id=2139268274]
+script = ExtResource("1_yvtr8")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=677973195]
+position = Vector2(0, -32)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("2_t2alg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1223136490]
+position = Vector2(0, -32)
+shape = SubResource("RectangleShape2D_yvtr8")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

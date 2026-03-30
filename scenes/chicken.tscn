@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://b0of7ahjs4dwm"]
+
+[ext_resource type="Texture2D" uid="uid://6jkfeftjq3h8" path="res://assets/Animals/Chicken/Chicken.png" id="1_8lku0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1yv3s"]
+atlas = ExtResource("1_8lku0")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nutj5"]
+atlas = ExtResource("1_8lku0")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rc7ma"]
+atlas = ExtResource("1_8lku0")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0du8g"]
+atlas = ExtResource("1_8lku0")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bti8l"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1yv3s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nutj5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rc7ma")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0du8g")
+}],
+"loop": true,
+"name": &"default",
+"speed": 8.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8lku0"]
+size = Vector2(7, 7)
+
+[node name="chicken" type="CharacterBody2D" unique_id=576981264]
+show_behind_parent = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=265284796]
+position = Vector2(0, -7)
+sprite_frames = SubResource("SpriteFrames_bti8l")
+autoplay = "default"
+frame_progress = 0.0793023
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1825279492]
+position = Vector2(0, -5)
+shape = SubResource("RectangleShape2D_8lku0")
+one_way_collision = true

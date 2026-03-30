@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://bx5wlqtvsvp2q"]
+
+[ext_resource type="Script" uid="uid://bxdii7ygly7jw" path="res://scripts/main_menu.gd" id="1_ekxnf"]
+[ext_resource type="Texture2D" uid="uid://clnv058762h4b" path="res://assets/Kitchen Interior Backgrounds/kitchen interior background 4.png" id="1_l6cm7"]
+
+[sub_resource type="SystemFont" id="SystemFont_ekxnf"]
+
+[node name="Main_Menu" type="Control" unique_id=1707454109]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ekxnf")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1345198012]
+z_index = -24
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_l6cm7")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=512080229]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 51.0
+offset_top = -20.0
+offset_right = 51.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1590439657]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Seperator" type="Control" parent="MarginContainer/VBoxContainer" unique_id=1560412859]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer" unique_id=848800673]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 68
+theme_override_fonts/font = SubResource("SystemFont_ekxnf")
+theme_override_font_sizes/font_size = 64
+text = "Manish 2D game"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=2016670814]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=898327842]
+layout_mode = 2
+theme_override_constants/separation = 23
+alignment = 1
+
+[node name="Seperator3" type="Control" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=1545458593]
+layout_mode = 2
+
+[node name="Start_Button" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=2008606041]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+text = "Start Game"
+
+[node name="Seperator2" type="Control" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=1520031268]
+layout_mode = 2
+
+[node name="Exit_Button" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=482431305]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+text = "Exit Game"

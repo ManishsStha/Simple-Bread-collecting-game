@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://c1uctc5fdspfe"]
+
+[ext_resource type="Script" uid="uid://bt4l6os0nsusl" path="res://scripts/enemy.gd" id="1_4ra3w"]
+[ext_resource type="Texture2D" uid="uid://decabnvk2o67s" path="res://assets/Enemies/Skeleton.png" id="1_md0e3"]
+[ext_resource type="PackedScene" uid="uid://yoy2pm7iyeke" path="res://scenes/killzone_1.tscn" id="2_4ra3w"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8qclf"]
+atlas = ExtResource("1_md0e3")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w8i8w"]
+atlas = ExtResource("1_md0e3")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_otmr2"]
+atlas = ExtResource("1_md0e3")
+region = Rect2(64, 32, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wtq4b"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8qclf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w8i8w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_otmr2")
+}],
+"loop": true,
+"name": &"default",
+"speed": 7.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j0cyh"]
+size = Vector2(14, 20)
+
+[node name="Enemy" type="Node2D" unique_id=1681118709]
+script = ExtResource("1_4ra3w")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1622866884]
+position = Vector2(1, -10)
+sprite_frames = SubResource("SpriteFrames_wtq4b")
+autoplay = "default"
+frame_progress = 0.5301617
+
+[node name="Killzone1" parent="." unique_id=1741744939 instance=ExtResource("2_4ra3w")]
+position = Vector2(1, -2)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Killzone1" unique_id=1653578960]
+position = Vector2(-1, -9)
+shape = SubResource("RectangleShape2D_j0cyh")
+
+[node name="RayCastright" type="RayCast2D" parent="." unique_id=751666172]
+position = Vector2(0, -7)
+target_position = Vector2(16, 0)
+
+[node name="RayCastleft" type="RayCast2D" parent="." unique_id=2059853010]
+position = Vector2(0, -7)
+target_position = Vector2(-15, 0)

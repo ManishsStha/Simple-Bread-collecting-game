@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://xjgywp5h1xlb"]
+
+[ext_resource type="Texture2D" uid="uid://d221sphghjptt" path="res://assets/Outdoor decoration/Fences.png" id="1_ba0x2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nlgqw"]
+size = Vector2(75, 10)
+
+[node name="platform" type="AnimatableBody2D" unique_id=86303088]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=936291519]
+position = Vector2(5.000002, -27)
+scale = Vector2(1.953125, 1.265625)
+texture = ExtResource("1_ba0x2")
+region_enabled = true
+region_rect = Rect2(16.971733, 0, 47.028267, 15.887434)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1629494761]
+position = Vector2(6, -23)
+shape = SubResource("RectangleShape2D_nlgqw")
